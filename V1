@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Discovery Playbook — Starlink &amp; the Connected Worker | Blackline Safety</title>
+<style>
+  /* === BLACKLINE SAFETY — BRAND COLOR SYSTEM === */
+  :root{
+    --bl-black:#101820; --bl-red:#A6192E; --bl-white:#FFFFFF;
+    --bl-black-900:#101820; --bl-black-800:#1E2A3A; --bl-black-700:#2C3E52;
+    --bl-black-600:#3D5166; --bl-black-500:#526880; --bl-black-400:#7A91A5;
+    --bl-black-300:#A5B5C2; --bl-black-200:#CDD6DE; --bl-black-100:#E6EAED; --bl-black-50:#F4F6F8;
+    --bl-red-900:#6B0D1C; --bl-red-800:#871225; --bl-red-700:#96162A; --bl-red-600:#A6192E;
+    --bl-red-500:#C0314A; --bl-red-400:#D05570; --bl-red-300:#DE8096; --bl-red-200:#EBACBA;
+    --bl-red-100:#F5D2D9; --bl-red-50:#FBECEE;
+
+    --bg:var(--bl-black-900);
+    --surface:var(--bl-black-800);
+    --surface-2:#16202B;
+    --line:var(--bl-black-600);
+    --line-soft:#243140;
+    --txt:#EAF0F4;
+    --txt-mute:var(--bl-black-300);
+    --txt-faint:var(--bl-black-400);
+    --accent:var(--bl-red-600);
+    --accent-bright:var(--bl-red-500);
+
+    --font: 'Myriad Pro','Gill Sans','Trebuchet MS','Segoe UI',Arial,sans-serif;
+    --maxw:1180px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--txt);
+    font-family:var(--font); line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- layout helpers ---------- */
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+  .eyebrow{
+    font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--accent-bright);
+  }
+  .section{padding:64px 0; border-top:1px solid var(--line-soft);}
+  .section-head{max-width:760px; margin-bottom:34px;}
+  .section-head h2{
+    font-size:clamp(24px,3.2vw,34px); line-height:1.1; margin:10px 0 12px; font-weight:800;
+    letter-spacing:-.01em;
+  }
+  .section-head p{color:var(--txt-mute); font-size:16px; margin:0;}
+
+  /* ---------- header ---------- */
+  header.top{
+    position:sticky; top:0; z-index:50;
+    background:rgba(16,24,32,.86); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .top-inner{display:flex; align-items:center; justify-content:space-between; height:62px;}
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand .mark{
+    width:14px; height:26px; background:var(--accent); border-radius:2px;
+    box-shadow:3px 0 0 -1px var(--bl-red-800), 6px 0 0 -2px var(--bl-red-900);
+  }
+  .brand .name{font-weight:800; letter-spacing:.04em; font-size:15px;}
+  .brand .name span{color:var(--txt-faint); font-weight:600;}
+  .top-tag{font-size:12px; color:var(--txt-faint); letter-spacing:.05em;}
+
+  /* ---------- hero ---------- */
+  .hero{padding:70px 0 56px;}
+  .hero .eyebrow{margin-bottom:18px;}
+  .hero h1{
+    font-size:clamp(32px,5.4vw,56px); line-height:1.02; margin:0 0 20px; font-weight:800;
+    letter-spacing:-.02em; max-width:16ch;
+  }
+  .hero h1 em{font-style:normal; color:var(--accent-bright);}
+  .hero .lede{font-size:clamp(17px,2vw,20px); color:var(--txt-mute); max-width:62ch; margin:0;}
+  .thesis{
+    margin-top:30px; display:flex; gap:16px; align-items:flex-start;
+    border-left:3px solid var(--accent); padding:14px 0 14px 20px; max-width:70ch;
+  }
+  .thesis strong{color:var(--txt); font-weight:700;}
+  .thesis p{margin:0; color:var(--txt-mute); font-size:15.5px;}
+  .who{display:flex; flex-wrap:wrap; gap:8px; margin-top:30px;}
+  .who .chip{
+    font-size:12.5px; font-weight:600; color:var(--txt-mute);
+    border:1px solid var(--line); border-radius:100px; padding:6px 14px; background:var(--surface-2);
+  }
+
+  /* ---------- openers ---------- */
+  .openers{display:grid; grid-template-columns:repeat(2,1fr); gap:18px;}
+  .opener{
+    background:var(--surface); border:1px solid var(--line-soft); border-radius:14px;
+    padding:24px 24px 22px; position:relative; overflow:hidden;
+  }
+  .opener::before{
+    content:attr(data-n); position:absolute; top:14px; right:18px;
+    font-size:42px; font-weight:800; color:var(--line); line-height:1;
+  }
+  .opener .tag{font-size:11.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-bright);}
+  .opener .q{font-size:18px; font-weight:700; margin:10px 0 14px; max-width:34ch; line-height:1.25;}
+  .opener .meta{font-size:14px; color:var(--txt-mute); margin:0 0 4px;}
+  .opener .meta b{color:var(--txt); font-weight:700;}
+  .opener .listen{
+    margin-top:14px; padding-top:14px; border-top:1px dashed var(--line);
+    font-size:13.5px; color:var(--txt-faint);
+  }
+  .opener .listen b{color:var(--accent-bright); font-weight:700; letter-spacing:.04em; text-transform:uppercase; font-size:11px;}
+
+  /* ---------- engine ---------- */
+  .engine-shell{
+    display:grid; grid-template-columns:300px 1fr; gap:0;
+    background:var(--surface-2); border:1px solid var(--line); border-radius:18px; overflow:hidden;
+  }
+  /* spine */
+  .spine{background:linear-gradient(180deg,#16202B,#111A23); padding:28px 26px 30px; border-right:1px solid var(--line);}
+  .spine h3{font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--txt-faint); margin:0 0 22px; font-weight:700;}
+  .trail{position:relative; padding-left:6px;}
+  .node{position:relative; padding:0 0 22px 30px;}
+  .node:last-child{padding-bottom:0;}
+  .node::before{ /* connector line */
+    content:""; position:absolute; left:9px; top:20px; bottom:-2px; width:2px; background:var(--line);
+  }
+  .node:last-child::before{display:none;}
+  .node .dot{
+    position:absolute; left:0; top:1px; width:20px; height:20px; border-radius:50%;
+    border:2px solid var(--line); background:var(--surface-2); transition:.25s;
+  }
+  .node.done .dot{background:var(--accent); border-color:var(--accent);}
+  .node.done::before{background:var(--accent);}
+  .node.current .dot{border-color:var(--accent-bright); box-shadow:0 0 0 4px rgba(192,49,74,.18);}
+  .node .step-label{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--txt-faint); font-weight:700;}
+  .node .step-choice{font-size:14.5px; font-weight:600; color:var(--txt); margin-top:2px; line-height:1.3;}
+  .node.pending .step-choice{color:var(--txt-faint); font-weight:500;}
+  .node.current .step-label{color:var(--accent-bright);}
+
+  /* stage */
+  .stage{padding:36px 38px 40px; min-height:430px; display:flex; flex-direction:column;}
+  .progress-row{display:flex; align-items:center; justify-content:space-between; margin-bottom:26px;}
+  .progress-row .crumbs{font-size:13px; color:var(--txt-faint);}
+  .progress-row .crumbs b{color:var(--accent-bright);}
+  .btn-ghost{
+    background:transparent; border:1px solid var(--line); color:var(--txt-mute);
+    font-family:inherit; font-size:13px; font-weight:600; padding:8px 16px; border-radius:8px; cursor:pointer; transition:.18s;
+  }
+  .btn-ghost:hover{border-color:var(--accent); color:var(--txt);}
+  .btn-ghost:disabled{opacity:.4; cursor:not-allowed;}
+  .btn-row{display:flex; gap:10px;}
+
+  .q-eyebrow{font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent-bright); font-weight:700;}
+  .q-title{font-size:clamp(22px,2.6vw,30px); font-weight:800; line-height:1.12; margin:12px 0 8px; letter-spacing:-.01em; max-width:24ch;}
+  .q-sub{color:var(--txt-mute); font-size:15px; margin:0 0 26px; max-width:52ch;}
+
+  .options{display:grid; gap:14px;}
+  .option{
+    text-align:left; background:var(--surface); border:1px solid var(--line);
+    border-radius:12px; padding:18px 20px; cursor:pointer; transition:.18s;
+    display:flex; align-items:center; gap:16px; font-family:inherit; color:var(--txt); width:100%;
+  }
+  .option:hover{border-color:var(--accent-bright); background:#1c2733; transform:translateX(3px);}
+  .option .opt-ic{
+    flex:0 0 auto; width:42px; height:42px; border-radius:10px; background:var(--surface-2);
+    border:1px solid var(--line); display:grid; place-items:center; color:var(--accent-bright);
+  }
+  .option .opt-ic svg{width:22px; height:22px;}
+  .option .opt-txt{flex:1;}
+  .option .opt-label{font-size:16.5px; font-weight:700; line-height:1.2;}
+  .option .opt-desc{font-size:13.5px; color:var(--txt-mute); margin-top:3px;}
+  .option .opt-arrow{color:var(--txt-faint); transition:.18s;}
+  .option:hover .opt-arrow{color:var(--accent-bright); transform:translateX(3px);}
+
+  /* result card */
+  .result{animation:rise .4s ease both;}
+  @keyframes rise{from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:none;}}
+  .result .res-tier{
+    display:inline-flex; align-items:center; gap:8px; font-size:11.5px; font-weight:700;
+    letter-spacing:.12em; text-transform:uppercase; color:var(--accent-bright);
+    background:rgba(192,49,74,.12); border:1px solid rgba(192,49,74,.4);
+    padding:6px 12px; border-radius:100px;
+  }
+  .result .res-title{font-size:clamp(26px,3.4vw,38px); font-weight:800; letter-spacing:-.01em; margin:18px 0 6px; line-height:1.05;}
+  .result .res-action{font-size:17px; color:var(--txt-mute); margin:0 0 22px;}
+  .result .res-action b{color:var(--txt);}
+  .res-why{
+    background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--accent);
+    border-radius:10px; padding:16px 20px; margin:0 0 22px;
+  }
+  .res-why .lbl{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-bright); font-weight:700;}
+  .res-why p{margin:6px 0 0; font-size:15px; color:var(--txt);}
+  .talk h4{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--txt-faint); margin:0 0 12px; font-weight:700;}
+  .talk ul{list-style:none; margin:0; padding:0; display:grid; gap:11px;}
+  .talk li{position:relative; padding-left:26px; font-size:15px; color:var(--txt); line-height:1.45;}
+  .talk li::before{content:""; position:absolute; left:0; top:7px; width:10px; height:10px; border-radius:2px; background:var(--accent); transform:rotate(45deg);}
+  .res-note{
+    margin-top:22px; font-size:13.5px; color:var(--txt-mute);
+    border-top:1px dashed var(--line); padding-top:16px;
+  }
+  .res-note b{color:var(--accent-bright);}
+
+  /* hard stop variant */
+  .result.stop .res-tier{color:#FF7A8A; background:rgba(166,25,46,.2); border-color:var(--accent);}
+  .result.stop .res-title{color:#FF8593;}
+  .result.stop .res-why{border-left-color:var(--accent); background:rgba(107,13,28,.25);}
+  .stopbar{
+    display:flex; align-items:center; gap:12px; background:var(--accent); color:#fff;
+    padding:14px 20px; border-radius:10px; font-weight:700; font-size:16px; margin:0 0 22px;
+  }
+  .stopbar svg{flex:0 0 auto;}
+
+  .res-foot{margin-top:30px; display:flex; gap:12px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--accent); color:#fff; border:none; font-family:inherit; font-weight:700;
+    font-size:14px; padding:12px 22px; border-radius:9px; cursor:pointer; transition:.18s;
+  }
+  .btn-primary:hover{background:var(--bl-red-900);}
+
+  /* ---------- reference ---------- */
+  .ref-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  .ref-card{background:var(--surface); border:1px solid var(--line-soft); border-radius:16px; padding:0; overflow:hidden;}
+  .ref-card .rc-head{padding:22px 26px; border-bottom:1px solid var(--line-soft);}
+  .ref-card.bl .rc-head{background:linear-gradient(120deg,rgba(166,25,46,.18),transparent);}
+  .ref-card .rc-kicker{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--txt-faint); font-weight:700;}
+  .ref-card.bl .rc-kicker{color:var(--accent-bright);}
+  .ref-card h3{font-size:21px; margin:6px 0 0; font-weight:800;}
+  .ref-card .rc-body{padding:22px 26px 26px;}
+  .rc-body .blk{margin-bottom:18px;}
+  .rc-body .blk:last-child{margin-bottom:0;}
+  .rc-body .blk h5{font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-bright); margin:0 0 8px; font-weight:700;}
+  .ref-card:not(.bl) .blk h5{color:var(--txt-faint);}
+  .rc-body p{margin:0; font-size:14.5px; color:var(--txt-mute); line-height:1.5;}
+  .rc-body ul{margin:0; padding-left:18px; font-size:14px; color:var(--txt-mute); display:grid; gap:6px;}
+
+  .legend{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:24px;}
+  .leg{background:var(--surface-2); border:1px solid var(--line-soft); border-radius:12px; padding:16px 18px;}
+  .leg .nm{font-weight:800; font-size:15px;}
+  .leg .cond{font-size:12.5px; color:var(--txt-faint); margin-top:4px; line-height:1.4;}
+  .leg .out{margin-top:10px; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--accent-bright);}
+
+  /* ---------- footer ---------- */
+  footer{padding:40px 0 60px; border-top:1px solid var(--line-soft); color:var(--txt-faint); font-size:13px;}
+  footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px;}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:880px){
+    .openers{grid-template-columns:1fr;}
+    .engine-shell{grid-template-columns:1fr;}
+    .spine{border-right:none; border-bottom:1px solid var(--line);}
+    .ref-grid{grid-template-columns:1fr;}
+    .legend{grid-template-columns:repeat(2,1fr);}
+    .stage{padding:28px 24px 32px;}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 18px;}
+    .legend{grid-template-columns:1fr;}
+    .res-foot{flex-direction:column;}
+    .btn-primary,.btn-ghost{width:100%;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important; scroll-behavior:auto !important;}
+  }
+  :focus-visible{outline:2px solid var(--accent-bright); outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"></div>
+      <div class="name">BLACKLINE <span>SAFETY</span></div>
+    </div>
+    <div class="top-tag">Sales Enablement · Discovery Playbook</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="wrap hero">
+  <div class="eyebrow">Starlink &amp; the connected worker</div>
+  <h1>When Starlink comes up, get behind it to the <em>real problem</em>.</h1>
+  <p class="lede">Starlink is showing up in more conversations across utilities, water &amp; wastewater, energy, mining, and field services. That's the opening — but the play isn't to debate the technology. It's to understand the problem underneath it, then map that problem to the best-fit solution in the Blackline portfolio.</p>
+
+  <div class="thesis">
+    <p><strong>Starlink in the conversation is a signal, not a spec.</strong> A customer reaching for it is telling you they have a coverage problem and people they're trying to protect. Frame the conversation around the worker — hazard, isolation, coverage, and device — and the right fit reveals itself.</p>
+  </div>
+
+  <div class="who">
+    <span class="chip">Utilities</span>
+    <span class="chip">Water &amp; Wastewater</span>
+    <span class="chip">Energy</span>
+    <span class="chip">Mining</span>
+    <span class="chip">Field Services</span>
+  </div>
+</section>
+
+<!-- OPENERS -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Step 1 · Frame the conversation</div>
+      <h2>Four openers to get the customer thinking about the problem correctly</h2>
+      <p>Don't lead with product. Lead with their people. These four questions surface everything the playbook needs — and get the customer reasoning about the actual risk, not the buzzword.</p>
+    </div>
+
+    <div class="openers">
+      <div class="opener" data-n="01">
+        <div class="tag">Environment</div>
+        <div class="q">"Walk me through where your people actually work — what does a typical day on site look like?"</div>
+        <p class="meta"><b>Why we ask:</b> Ground the conversation in reality before any technology enters it.</p>
+        <div class="listen"><b>Listen for</b> &nbsp;fixed site vs. spread out · indoors vs. outdoors · how far from help</div>
+      </div>
+
+      <div class="opener" data-n="02">
+        <div class="tag">The hazard</div>
+        <div class="q">"What's the real threat out there — the air they're breathing, or being alone with no one in sight or earshot?"</div>
+        <p class="meta"><b>Why we ask:</b> A gas problem and a lone-worker problem are solved differently. Separate them early.</p>
+        <div class="listen"><b>Listen for</b> &nbsp;named gases / confined space · working alone · isolation</div>
+      </div>
+
+      <div class="opener" data-n="03">
+        <div class="tag">The device</div>
+        <div class="q">"When you picture a worker protected, what's in their hand — a device built for safety, or a phone they happen to carry?"</div>
+        <p class="meta"><b>Why we ask:</b> Surfaces whether a dedicated safety device is on the table, or they're anchored to phones.</p>
+        <div class="listen"><b>Listen for</b> &nbsp;"just use their phones" vs. openness to purpose-built</div>
+      </div>
+
+      <div class="opener" data-n="04">
+        <div class="tag">Connectivity</div>
+        <div class="q">"Out where they work, can you count on a cell signal — or does it get patchy, or disappear?"</div>
+        <p class="meta"><b>Why we ask:</b> This is the fork. Cellular vs. off-grid decides the entire portfolio path.</p>
+        <div class="listen"><b>Listen for</b> &nbsp;dead zones · "no coverage" · already leaning on satellite</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENGINE -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Step 2 · Map the answers</div>
+      <h2>The discovery engine</h2>
+      <p>Feed in what you heard. Each answer narrows the path until you land on the right Blackline fit — and the talk track to pitch it.</p>
+    </div>
+
+    <div class="engine-shell">
+      <!-- SPINE -->
+      <aside class="spine">
+        <h3>Decision path</h3>
+        <div class="trail" id="trail"><!-- nodes injected --></div>
+      </aside>
+
+      <!-- STAGE -->
+      <div class="stage">
+        <div class="progress-row">
+          <div class="crumbs" id="crumbs">Question <b>1</b> of up to 4</div>
+          <div class="btn-row">
+            <button class="btn-ghost" id="backBtn" disabled>← Back</button>
+            <button class="btn-ghost" id="resetBtn" disabled>Start over</button>
+          </div>
+        </div>
+        <div id="stageBody"><!-- question or result injected --></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCE -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Backing detail</div>
+      <h2>The head-to-head, for when they bring the phone idea</h2>
+      <p>Context to inform your conversation — not a script to read. The contrast that matters: a phone app keeps a worker <i>reachable</i>; a Blackline device keeps a worker <i>protected</i>.</p>
+    </div>
+
+    <div class="ref-grid">
+      <div class="ref-card bl">
+        <div class="rc-head">
+          <div class="rc-kicker">Blackline</div>
+          <h3>G7x + G7 Bridge</h3>
+        </div>
+        <div class="rc-body">
+          <div class="blk">
+            <h5>What it is</h5>
+            <p>Gas detection, lone worker protection, and two-way communication in one device — delivered over satellite where cellular ends. You know the moment a worker falls, is exposed to gas, or stops moving, and you can send help to their exact location fast.</p>
+          </div>
+          <div class="blk">
+            <h5>Ideal customer</h5>
+            <ul>
+              <li>Industrial or lone-worker teams who want their people protected when working alone</li>
+              <li>A mix of gas hazards — or none — but lone worker protection is non-negotiable</li>
+              <li>Remote / off-grid locations with poor or no cellular, so satellite matters</li>
+              <li>Want to know within seconds when something happens, and dispatch to an exact location</li>
+            </ul>
+          </div>
+          <div class="blk">
+            <h5>Pain it answers</h5>
+            <ul>
+              <li>People alone in no-coverage spots — if something goes wrong, no one knows</li>
+              <li>A worker has an accident and can't call for help or reach the team</li>
+              <li>When a worker's in trouble, we don't know exactly where — help is slow and uncertain</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-card">
+        <div class="rc-head">
+          <div class="rc-kicker">The alternative they may raise</div>
+          <h3>Starlink + phone &amp; lone worker app</h3>
+        </div>
+        <div class="rc-body">
+          <div class="blk">
+            <h5>What it is</h5>
+            <p>A phone running a lone worker app, kept online over satellite by Starlink. Workers stay reachable in remote locations and can call for help where cellular fails. Connection is either direct phone-to-satellite, or through a Starlink Mini dish.</p>
+          </div>
+          <div class="blk">
+            <h5>Ideal customer</h5>
+            <ul>
+              <li>People working alone in locations with <b>no gas hazards</b></li>
+              <li>Off-grid with poor cellular, want workers to stay connected via satellite</li>
+              <li>Already carry mobile phones and want to use them</li>
+              <li>Care about staff and want to send help if an event occurs</li>
+            </ul>
+          </div>
+          <div class="blk">
+            <h5>Where it stops short</h5>
+            <ul>
+              <li>No gas detection — it's reachability, not hazard sensing</li>
+              <li>Relies on a worker to act; no automatic fall or no-motion alert</li>
+              <li>Direct phone-to-satellite messaging is <b>not</b> supported by Loner Mobile</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <div class="leg"><div class="nm">G8</div><div class="cond">Reliable cell service — any combination of needs.</div><div class="out">Cellular branch</div></div>
+      <div class="leg"><div class="nm">G7x + Bridge</div><div class="cond">Off-grid + gas detection required.</div><div class="out">Remote &amp; gas</div></div>
+      <div class="leg"><div class="nm">G7x</div><div class="cond">Off-grid · lone worker only · dedicated device.</div><div class="out">Remote LW device</div></div>
+      <div class="leg"><div class="nm">Loner Mobile</div><div class="cond">Off-grid · lone worker · phone via Starlink Mini.</div><div class="out">Remote LW mobile</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Blackline Safety · Internal sales enablement · First-pass prototype</div>
+    <div>We've got your back.</div>
+  </div>
+</footer>
+
+<script>
+/* ---------- icons ---------- */
+const IC = {
+  signal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18h.01M7 18v-3M12 18v-7M17 18V7M21 18V3"/></svg>',
+  remote:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M4 20l5-12 3 6 2-4 6 10"/><circle cx="18" cy="5" r="2"/></svg>',
+  gas:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6M12 2v4M7 10a5 5 0 0110 0v8a4 4 0 01-4 4h-2a4 4 0 01-4-4z"/><path d="M10 14h.01"/></svg>',
+  lone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.2"/><path d="M6 21v-1a6 6 0 0112 0v1"/></svg>',
+  device:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 6h2M12 18h.01"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg>',
+  dish:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a9 9 0 019-9M4 14l4 4M4 14a6 6 0 016 6"/><circle cx="16.5" cy="7.5" r="1.5"/></svg>',
+  sat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l6-6M6 14l-3-3M10 10l4 4M13 21a8 8 0 008-8M17 21a4 4 0 004-4"/><rect x="6.5" y="6.5" width="5" height="5" rx="1" transform="rotate(45 9 9)"/></svg>',
+  arrow:'<svg class="opt-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  stop:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>'
+};
+
+/* ---------- decision model ---------- */
+const STEP_LABELS = ['Coverage','Hazard','Device','Backhaul'];
+
+const QUESTIONS = {
+  coverage:{
+    stepIndex:0, eyebrow:'The fork',
+    title:'Is there reliable cell service where they operate?',
+    sub:'This is the single most decisive answer. Reliable coverage opens the fast track; off-grid sends you down the hardware path.',
+    options:[
+      {label:'Reliable cell service', desc:'Coverage they can count on across their sites', icon:IC.signal, choice:'Cellular', go:'r_g8'},
+      {label:'Remote / off-grid', desc:'Patchy cellular, dead zones, or no coverage at all', icon:IC.remote, choice:'Remote / off-grid', go:'gas'}
+    ]
+  },
+  gas:{
+    stepIndex:1, eyebrow:'Off-grid path',
+    title:'Do they require gas detection?',
+    sub:'With or without lone worker features — if gas is in play, the answer is set.',
+    options:[
+      {label:'Yes — gas detection needed', desc:'Named gases, confined space, or hazardous atmosphere', icon:IC.gas, choice:'Gas detection needed', go:'r_bridge'},
+      {label:'No — lone worker only', desc:'Isolation is the risk; no gas hazard', icon:IC.lone, choice:'Lone worker only', go:'device'}
+    ]
+  },
+  device:{
+    stepIndex:2, eyebrow:'Off-grid · lone worker only',
+    title:'What device do they want the worker carrying?',
+    sub:'Are they open to purpose-built safety, or anchored to the phone in the worker\u2019s pocket?',
+    options:[
+      {label:'A dedicated safety device', desc:'Built for safety — fall, no-motion, SOS, two-way voice', icon:IC.device, choice:'Dedicated safety device', go:'r_g7x'},
+      {label:'Their own mobile phone', desc:'They want to use the phone the worker already carries', icon:IC.phone, choice:'Mobile phone', go:'backhaul'}
+    ]
+  },
+  backhaul:{
+    stepIndex:3, eyebrow:'Critical pivot point',
+    title:'How is that phone getting online off-grid?',
+    sub:'Qualify the backhaul strategy before you commit to anything. This is where the deal is made or redirected.',
+    options:[
+      {label:'Through a Starlink Mini dish', desc:'A physical dish in the field carries the connection', icon:IC.dish, choice:'Starlink Mini dish', go:'r_loner'},
+      {label:'Direct phone-to-satellite', desc:'No dish — the phone messages a satellite directly', icon:IC.sat, choice:'Direct phone-to-satellite', go:'r_stop'}
+    ]
+  }
+};
+
+const RESULTS = {
+  r_g8:{
+    tier:'Cellular branch · fast track',
+    title:'Pitch G8',
+    action:'They confirmed reliable coverage. <b>Look no further</b> — gas only, lone worker only, or the complete combined package, G8 covers it.',
+    why:'Reliable cell service means you don\u2019t need extra connectivity hardware. G8 delivers the full safety stack on the network they already have.',
+    talk:[
+      'One device for gas detection, lone worker protection, and two-way communication.',
+      'Runs on the cellular coverage they can count on — nothing extra to source or deploy.',
+      'Scales across every combination of needs without ever changing the device.'
+    ],
+    note:'If, on closer questioning, coverage is actually patchy — don\u2019t force it. Step back to the off-grid path.'
+  },
+  r_bridge:{
+    tier:'Remote &amp; gas branch',
+    title:'Pitch G7x with G7 Bridge',
+    action:'Off-grid <b>and</b> gas detection is required — with or without lone worker features. This is the off-grid hardware answer.',
+    why:'G7 Bridge carries G7x over satellite where cellular ends. Gas detection, lone worker, and two-way voice in one device — protection that doesn\u2019t stop at the edge of coverage.',
+    talk:[
+      'Gas detection + lone worker + two-way voice, delivered over satellite where cell fails.',
+      'Know the second a worker falls, is exposed to gas, or stops moving — and reach their exact location.',
+      'Eyes on your people in the places coverage used to lose them.'
+    ],
+    note:'<b>If they raise Starlink + a phone app:</b> a phone keeps a worker reachable, but it can\u2019t detect gas, won\u2019t fire automatically on a fall or no-motion event, and pins help to a rough area — not a worker.'
+  },
+  r_g7x:{
+    tier:'Remote lone-worker device branch',
+    title:'Pitch G7x',
+    action:'Off-grid, lone worker only, and they prefer a <b>dedicated safety device</b> over a smartphone.',
+    why:'When isolation is the risk and they want a device built for safety, G7x is the clean answer — automatic protection a worker in trouble can\u2019t trigger on a phone.',
+    talk:[
+      'Purpose-built safety device: fall detection, no-motion, SOS, two-way voice.',
+      'Automatic alerts — the worker doesn\u2019t have to be conscious or able to call.',
+      'Pinpoint location so help goes to the worker, not the general area.'
+    ],
+    note:'Keep G7 Bridge in your back pocket — if a gas hazard surfaces later, it\u2019s the natural add-on.'
+  },
+  r_loner:{
+    tier:'Remote lone-worker mobile branch',
+    title:'Pitch Loner Mobile',
+    action:'They\u2019re set on phones, off-grid, and backhauling through a <b>Starlink Mini dish</b>. Excellent fit.',
+    why:'A Starlink Mini keeps the phone online over satellite, and Loner Mobile rides that connection. It connects the device they already own instead of adding another.',
+    talk:[
+      'Lone worker app on the phone they already carry, kept online by Starlink Mini.',
+      'Check-ins and SOS for a team spread across remote ground that still feels within reach.',
+      'No new hardware in the worker\u2019s hand — uses what they\u2019ve got.'
+    ],
+    note:'<b>Confirm the Mini dish is actually in the field with the worker.</b> Loner Mobile rides the Mini\u2019s connection — it does not work over a direct phone-to-satellite link.'
+  },
+  r_stop:{
+    stop:true,
+    tier:'Critical pivot · hard stop',
+    title:'Stop — don\u2019t pitch Loner Mobile here',
+    action:'Remote, lone worker only, insisting on a phone — but the backhaul is <b>direct phone-to-satellite</b>.',
+    why:'Loner Mobile does not support direct phone-to-satellite messaging. There\u2019s no path to a fit here, so don\u2019t promise one.',
+    talk:[
+      'Pivot to a dedicated device: G7x gives off-grid lone worker protection that doesn\u2019t depend on the phone\u2019s satellite link.',
+      'Or qualify other use cases in their portfolio where cellular or Wi-Fi backhaul exists.',
+      'Reframe the goal: a worker who\u2019s reliably reachable and protected — which a direct-to-satellite phone path can\u2019t deliver today.'
+    ],
+    note:'This is the moment to lead, not concede. The customer reached for a connectivity idea; your job is to redirect them to a protection outcome.'
+  }
+};
+
+/* ---------- state ---------- */
+let history = []; // array of {qKey, optIndex}
+let currentKey = 'coverage';
+
+const stageBody = document.getElementById('stageBody');
+const trailEl = document.getElementById('trail');
+const crumbs = document.getElementById('crumbs');
+const backBtn = document.getElementById('backBtn');
+const resetBtn = document.getElementById('resetBtn');
+
+function render(){
+  buildTrail();
+  if(currentKey.startsWith('r_')) renderResult(RESULTS[currentKey]);
+  else renderQuestion(QUESTIONS[currentKey]);
+  backBtn.disabled = history.length === 0;
+  resetBtn.disabled = history.length === 0;
+}
+
+function renderQuestion(q){
+  crumbs.innerHTML = 'Question <b>'+(history.length+1)+'</b> of up to 4';
+  let html = '<div class="q-eyebrow">'+q.eyebrow+'</div>';
+  html += '<h2 class="q-title">'+q.title+'</h2>';
+  html += '<p class="q-sub">'+q.sub+'</p>';
+  html += '<div class="options">';
+  q.options.forEach((o,i)=>{
+    html += '<button class="option" data-i="'+i+'">'+
+      '<span class="opt-ic">'+o.icon+'</span>'+
+      '<span class="opt-txt"><span class="opt-label">'+o.label+'</span>'+
+      '<span class="opt-desc">'+o.desc+'</span></span>'+
+      IC.arrow+'</button>';
+  });
+  html += '</div>';
+  stageBody.innerHTML = html;
+  stageBody.querySelectorAll('.option').forEach(btn=>{
+    btn.addEventListener('click',()=>choose(parseInt(btn.dataset.i)));
+  });
+}
+
+function choose(i){
+  const q = QUESTIONS[currentKey];
+  history.push({qKey:currentKey, optIndex:i});
+  currentKey = q.options[i].go;
+  render();
+}
+
+function renderResult(r){
+  crumbs.innerHTML = '<b>Recommendation</b>';
+  let html = '<div class="result'+(r.stop?' stop':'')+'">';
+  html += '<span class="res-tier">'+(r.stop?IC.stop:'')+r.tier+'</span>';
+  html += '<div class="res-title">'+r.title+'</div>';
+  if(r.stop){
+    html += '<div class="stopbar">'+IC.stop+'<span>Hard stop — pivot the conversation</span></div>';
+  }
+  html += '<p class="res-action">'+r.action+'</p>';
+  html += '<div class="res-why"><div class="lbl">Why this fit</div><p>'+r.why+'</p></div>';
+  html += '<div class="talk"><h4>'+(r.stop?'Your pivot moves':'Talk track')+'</h4><ul>';
+  r.talk.forEach(t=>{ html += '<li>'+t+'</li>'; });
+  html += '</ul></div>';
+  if(r.note) html += '<div class="res-note">'+r.note+'</div>';
+  html += '<div class="res-foot">'+
+    '<button class="btn-primary" id="againBtn">Run another discovery</button>'+
+    '<button class="btn-ghost" id="backBtn2">← Change last answer</button>'+
+    '</div></div>';
+  stageBody.innerHTML = html;
+  document.getElementById('againBtn').addEventListener('click',reset);
+  document.getElementById('backBtn2').addEventListener('click',goBack);
+}
+
+function buildTrail(){
+  // determine the active step index
+  let activeStep = currentKey.startsWith('r_') ? 99 : QUESTIONS[currentKey].stepIndex;
+  let html = '';
+  STEP_LABELS.forEach((label,idx)=>{
+    // find a history entry whose question had this stepIndex
+    let entry = history.find(h=>QUESTIONS[h.qKey] && QUESTIONS[h.qKey].stepIndex===idx);
+    let cls='pending', choiceTxt='—';
+    if(entry){
+      cls='done';
+      choiceTxt = QUESTIONS[entry.qKey].options[entry.optIndex].choice;
+    } else if(idx===activeStep){
+      cls='current'; choiceTxt='In progress…';
+    } else if(idx>activeStep && activeStep!==99){
+      // future step, only show if reachable — keep as faint pending
+      choiceTxt='—';
+    } else if(activeStep===99 && !entry){
+      // result reached but this step was never traversed (branch ended early)
+      choiceTxt='Not needed';
+    }
+    html += '<div class="node '+cls+'">'+
+      '<span class="dot"></span>'+
+      '<div class="step-label">'+label+'</div>'+
+      '<div class="step-choice">'+choiceTxt+'</div></div>';
+  });
+  trailEl.innerHTML = html;
+}
+
+function goBack(){
+  if(history.length===0) return;
+  const last = history.pop();
+  currentKey = last.qKey;
+  render();
+}
+function reset(){
+  history = [];
+  currentKey = 'coverage';
+  render();
+}
+
+backBtn.addEventListener('click',goBack);
+resetBtn.addEventListener('click',reset);
+
+render();
+</script>
+</body>
+</html>
